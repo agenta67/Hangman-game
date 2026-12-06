@@ -8,7 +8,6 @@ import java.util.Scanner;
 public class Main {
     static Scanner scanner = new Scanner(System.in);
     static Random random = new Random();
-
     public static void main(String[] args) {
         Integer fixedWordIndex = parseFixedWordIndex(args);
         ArrayList<String> words = loadWords("words.txt");
@@ -80,7 +79,6 @@ public class Main {
         System.out.println("Thanks for playing!");
         scanner.close();
     }
-
     static Integer parseFixedWordIndex(String[] args) {
         if (args == null || args.length == 0) {
             return null;
@@ -92,14 +90,12 @@ public class Main {
             return null;
         }
     }
-
     static String selectWord(ArrayList<String> words, Integer fixedWordIndex) {
         if (fixedWordIndex != null) {
             return words.get(fixedWordIndex % words.size());
         }
         return getRandomWord(words);
     }
-
     static ArrayList<String> loadWords(String filePath) {
         ArrayList<String> words = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -114,27 +110,21 @@ public class Main {
         }
         return words;
     }
-
     static String getRandomWord(ArrayList<String> words) {
         return words.get(random.nextInt(words.size()));
     }
-
     static boolean isValidGuess(String input) {
         return input.length() == 1 && Character.isLetter(input.charAt(0));
     }
-
     static boolean isAlreadyGuessed(ArrayList<Character> guessedLetters, char guess) {
         return guessedLetters.contains(guess);
     }
-
     static int getRemainingAttempts(int wrong, int max) {
         return Math.max(0, max - wrong);
     }
-
     static String getGuessedLetters(ArrayList<Character> guessedLetters) {
         return guessedLetters.toString();
     }
-
     static String getWordProgress(ArrayList<Character> wordState) {
         StringBuilder result = new StringBuilder();
         for (char c : wordState) {
@@ -142,11 +132,9 @@ public class Main {
         }
         return result.toString();
     }
-
     static boolean isWordSolved(ArrayList<Character> wordState) {
         return !wordState.contains('_');
     }
-
     static void revealLetterInWord(String word, ArrayList<Character> wordState, char letter) {
         for (int i = 0; i < word.length(); i++) {
             if (word.charAt(i) == letter) {
@@ -154,7 +142,6 @@ public class Main {
             }
         }
     }
-
     static void getHint(String word, ArrayList<Character> wordState, ArrayList<Character> guessedLetters) {
         ArrayList<Integer> hiddenPositions = new ArrayList<>();
         for (int i = 0; i < word.length(); i++) {
@@ -174,12 +161,10 @@ public class Main {
         }
         System.out.println("Hint! The letter is: " + hint);
     }
-
     static void giveUp(String word) {
         System.out.println("You gave up!");
         System.out.println("The word was: " + word);
     }
-
     static boolean playAgain() {
         System.out.print("\nDo you want to play again? (yes/no): ");
         if (!scanner.hasNext()) {
@@ -187,7 +172,6 @@ public class Main {
         }
         return scanner.next().equalsIgnoreCase("yes");
     }
-
     static int getDifficulty() {
         System.out.println("\nChoose difficulty:");
         System.out.println("1. Easy (10 attempts)");
@@ -215,7 +199,6 @@ public class Main {
             default -> 6;
         };
     }
-
     static int mapWrongGuessesToStage(int wrongGuesses, int maxAttempts) {
         if (wrongGuesses <= 0 || maxAttempts <= 0) {
             return 0;
@@ -226,7 +209,6 @@ public class Main {
         int stage = (int) Math.ceil((wrongGuesses * 6.0) / maxAttempts);
         return Math.min(5, Math.max(1, stage));
     }
-
     static String getHangmanArt(int wrongGuesses, int maxAttempts) {
         int stage = mapWrongGuessesToStage(wrongGuesses, maxAttempts);
         return switch (stage) {
