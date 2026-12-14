@@ -4,8 +4,8 @@ A modular console-based **Hangman** game written in Java. The program loads word
 
 ## Links: Presentation & Video Walkthrough
 
-* **Presentation Slides:** `[Insert link to your presentation, e.g., Google Slides / Google Drive]`
-* **Video Walkthrough (20 min):** `[Insert link to your recorded video walkthrough]`
+* **Presentation Slides:** [Open presentation](https://drive.google.com/file/d/1kRz_pXayzr-XBIXX9SWxYvTkNVflta7_/view?usp=sharing)
+* **Video Walkthrough (20 min):** [Watch video](https://drive.google.com/file/d/1nT2on0O7E7oD1anomZ2sezRP7UAp05tp/view?usp=sharing)
 
 ---
 
@@ -56,3 +56,4 @@ The application is structured around modular helper methods in `src/Main.java` s
 ├── .gitignore
 ├── README.md
 └── words.txt
+```
